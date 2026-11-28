@@ -298,6 +298,9 @@
     <!-- 대본: "무료로도 만들었는데 왜?"라는 질문에 근거 세 가지로 답한다.
          ① 공식 요금표: 개발에 쓰는 도구(Claude Code)는 무료 플랜에 아예 없다.
          ② 제 작업량: 사이트 하나를 3주 동안 133번 고쳤다. 이 133번은 전부 Claude Code로 한 작업이라, 무료 플랜이었으면 명령어 하나도 실행 못 했다.
+            「실제 수정 기록 직접 보기」 버튼을 눌러 GitHub 수정 기록(공개 레포)을 보여드린다.
+            날짜별: 10/31 14건, 11/1 35건, 11/7 40건, 11/8 31건, 11/14 10건, 11/21 3건 → 작업한 6일에 133건 (하루 평균 22건).
+            ※ 기록에는 첫날 2건이 "Cline"(다른 AI 도구) 이름으로 남아 있다. 물어보시면 솔직하게 말한다.
          ③ 비용: 월 30만원은 하루 1만원, 24시간 과외 선생님 값. -->
     <div class="kicker">05 · 왜 유료가 필요한가요?</div>
     <h2 style="margin-bottom:44px;">무료로는 <span class="hl">개발 도구부터</span><br>막혀 있어요</h2>
@@ -316,6 +319,8 @@
         <p class="big hl" style="font-size:112px;">133<span style="font-size:48px;">번</span></p>
         <p style="font-size:30px; font-weight:700; margin-top:16px;">3주 동안 사이트를 고친 횟수</p>
         <p class="sub" style="font-size:26px; margin-top:8px;">작업한 날은 하루 평균 22번, 파일 47개. 이 작업에 쓴 개발 도구는 <b class="hl">무료로는 한&nbsp;번도 실행할 수 없어요.</b></p>
+        <a class="btn" data-k-href="commitsUrl" target="_blank" onclick="event.stopPropagation()" style="margin-top:22px; padding:14px 30px; font-size:24px;">실제 수정 기록 직접 보기 →</a>
+        <p class="src">출처: GitHub julie9578/VisionAI (2026.10.31~11.21, 공개)</p>
       </div>
       <div class="card green rise" style="padding:40px 44px;">
         <p class="ev-tag ok">근거 ③ 비용으로 따지면</p>
@@ -491,7 +496,8 @@
     goalProjects: 5,      // 졸업까지 만들 작품 수
     goalContests: 3,      // 졸업까지 공모전 도전 횟수
     jobHours: 10,         // 알바 주당 최대 시간
-    siteUrl: "https://visionai-arcade.pages.dev/" // 내가 만든 웹사이트 (GitHub: julie9578/VisionAI)
+    siteUrl: "https://visionai-arcade.pages.dev/", // 내가 만든 웹사이트 (GitHub: julie9578/VisionAI)
+    commitsUrl: "https://github.com/julie9578/VisionAI/commits/main" // 6번 슬라이드 근거 ②: 수정 기록 133건 (공개 레포)
   };
   CONFIG.subYear = CONFIG.planStart * 12;
   CONFIG.perDay = Math.round(CONFIG.planStart * 10000 / 30).toLocaleString("ko-KR");
