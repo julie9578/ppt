@@ -166,6 +166,16 @@
   .stat span { font-size: 26px; line-height: 1.45; color: var(--sub); }
   img.tm { max-height: 470px; max-width: 100%; border-radius: 14px; box-shadow: 0 24px 60px rgba(43,39,36,.22); border: 1px solid var(--line); }
 
+  .ev-tag { font-size: 24px; font-weight: 800; color: var(--accent); margin-bottom: 20px; }
+  table.mini { font-size: 28px; }
+  table.mini th, table.mini td { padding: 14px 10px; border-bottom: 2px solid var(--line); }
+  table.mini th { font-size: 24px; }
+  table.mini td:first-child { width: auto; font-size: 26px; }
+  table.mini small { font-size: 20px; color: var(--sub); font-weight: 500; }
+  table.mini .no { color: var(--accent); font-weight: 800; }
+  table.mini .ok { font-weight: 800; }
+  .src { font-size: 20px; color: var(--sub); margin-top: 18px; }
+
   /* 하단 진행 표시 */
   #progress { position: fixed; left: 0; bottom: 0; height: 6px; background: var(--accent); transition: width .4s ease; z-index: 10; }
   #pageno { position: fixed; right: 28px; bottom: 18px; font-size: 16px; color: var(--sub); z-index: 10; font-variant-numeric: tabular-nums; }
@@ -283,18 +293,33 @@
 
   <!-- ============ 6. 무료로는 부족해요 ============ -->
   <section class="slide">
-    <!-- 대본: "무료로도 만들었는데 왜?"라는 질문에 미리 답한다. -->
+    <!-- 대본: "무료로도 만들었는데 왜?"라는 질문에 근거 세 가지로 답한다.
+         ① 공식 요금표: 개발에 쓰는 도구(Claude Code)는 무료 플랜에 아예 없다.
+         ② 제 작업량: 사이트 하나를 3주 동안 133번 고쳤다. 이 속도면 무료 한도로는 계속 끊긴다.
+         ③ 비용: 월 3만원은 하루 1,000원, 24시간 과외 선생님 값. -->
     <div class="kicker">05 · 왜 유료가 필요한가요?</div>
-    <h2>무료로 시작은 했지만,<br>계속하기엔 <span class="hl">자꾸 멈춰요</span></h2>
-    <div class="row grow" style="justify-content:flex-start; align-items:stretch;">
-      <div class="card rise">
-        <h3>무료 버전의 한계</h3>
-        <p class="sub">하루에 쓸 수 있는 양이 정해져 있어서, 한창 만들다가 몇 시간씩 기다려야 해요.</p>
+    <h2 style="margin-bottom:44px;">무료로는 <span class="hl">개발 도구부터</span><br>막혀 있어요</h2>
+    <div class="row grow" style="align-items:stretch;">
+      <div class="card rise" style="padding:40px 44px;">
+        <p class="ev-tag">근거 ① 공식 요금표</p>
+        <table class="mini">
+          <tr><th></th><th>무료</th><th class="hl">유료</th></tr>
+          <tr><td>개발 도구<br><small>(Claude Code)</small></td><td class="no">✕ 없음</td><td class="ok">○ 포함</td></tr>
+          <tr><td>사용 한도</td><td>5시간마다<br>제한</td><td class="ok">더 많이</td></tr>
+        </table>
+        <p class="src">출처: claude.com/pricing (2026년 11월)</p>
       </div>
-      <div class="card green rise">
-        <h3 class="ok">AI는 숙제를 대신 해주는 게 아니라</h3>
-        <p style="font-size:56px; font-weight:800; margin:20px 0;">24시간 과외 선생님</p>
-        <p class="sub">모르는 걸 물어보고, 제가 쓴 걸 고쳐 받으면서 배워요. 선생님과 만나는 시간이 늘어나는 셈이에요.</p>
+      <div class="card accent rise" style="padding:40px 44px;">
+        <p class="ev-tag">근거 ② 제 실제 작업량</p>
+        <p class="big hl" style="font-size:112px;">133<span style="font-size:48px;">번</span></p>
+        <p style="font-size:30px; font-weight:700; margin-top:16px;">3주 동안 사이트를 고친 횟수</p>
+        <p class="sub" style="font-size:26px; margin-top:8px;">작업한 날은 하루 평균 22번, 파일 47개. 이 속도면 무료 한도로는 자꾸 멈춰요.</p>
+      </div>
+      <div class="card green rise" style="padding:40px 44px;">
+        <p class="ev-tag ok">근거 ③ 비용으로 따지면</p>
+        <p class="big" style="font-size:112px;">1,000<span style="font-size:48px;">원</span></p>
+        <p style="font-size:30px; font-weight:700; margin-top:16px;">하루 비용 (월 3만원)</p>
+        <p class="sub" style="font-size:26px; margin-top:8px;">AI는 숙제를 대신 해주는 게 아니라 <b class="ok">24시간 과외 선생님</b>이에요. 모르는 걸 묻고, 고쳐 받으며 배워요.</p>
       </div>
     </div>
   </section>
