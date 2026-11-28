@@ -22,10 +22,10 @@
 금액·목표 숫자는 `index.html` 아래쪽의 `CONFIG` 한 곳에만 있어요. 여기만 고치면 모든 슬라이드에 반영돼요.
 
 ```js
-macPrice: 313,   // 맥북 프로 14 가격 (만원)
+macPrice: 381,   // 맥북 프로 14 (M6, 32GB/1TB) 교육 할인가 (만원)
 winPrice: 421,   // 같은 급 윈도우 노트북 (LG 그램 Pro 16) 가격, 8장 비교표·12장 B안
 minWage: 10320,  // 최저시급 (원), 12장 C안 알바 월수입 계산
-planStart: 15,   // AI 구독 시작 단계 (만원/월)
+planStart: 30,   // AI 구독 월 금액 (만원/월)
 planTop: 30,     // AI 구독 최고 단계 (조건 충족 시)
 goalProjects: 5, // 졸업까지 작품 수
 goalContests: 3, // 공모전 도전 횟수
