@@ -359,7 +359,7 @@
           <tr><td>개발 공부 환경</td><td class="mac">개발자들이 많이 써서 자료가 풍부</td><td>추가 설정이 필요한 경우가 많음</td></tr>
           <tr><td>졸업까지 쓸 성능</td><td class="mac">냉각팬이 있어 오래 작업해도 느려지지 않음</td><td>보급형은 몇 년 지나면 금방 느려짐</td></tr>
           <tr><td>게임</td><td class="mac ok"><b>거의 안 됨 → 공부에 집중</b></td><td>잘 됨</td></tr>
-          <tr><td>가격</td><td class="mac">약 <span data-k="macPrice"></span>만원 (학생 할인)</td><td class="ok"><b>100~150만원대</b></td></tr>
+          <tr><td>가격</td><td class="mac">약 <span data-k="macPrice"></span>만원 (학생 할인)</td><td class="ok"><b><span data-k="winMin"></span>~<span data-k="winMax"></span>만원대</b></td></tr>
         </tbody>
       </table>
     </div>
@@ -438,7 +438,7 @@
 
   <!-- ============ 12. 선택해 주세요 ============ -->
   <section class="slide">
-    <!-- 대본: 두 가지 중 고르실 수 있게 드린다. 마지막엔 진심으로 감사 인사. -->
+    <!-- 대본: 두 가지 중 고르실 수 있게 드린다. A안은 맥북 프로 14 + 구독, B안은 더 싼 윈도우 노트북 + 구독(아이폰 앱 개발은 포기). 마지막엔 진심으로 감사 인사. -->
     <div class="kicker">11 · 결정해 주세요</div>
     <h2>두 가지 방법 중<br>편하신 쪽으로 정해 주세요</h2>
     <div class="row grow" style="justify-content:flex-start; align-items:stretch;">
@@ -450,9 +450,9 @@
       </div>
       <div class="card option rise">
         <span class="tag">B안</span>
-        <h3>AI 구독 먼저, 맥북은 나중에</h3>
-        <p class="sub">월 <span data-k="plan1"></span>만원으로 먼저 3개월 해보고, 결과를 보신 뒤 맥북을 결정해 주세요.</p>
-        <p style="margin-top:20px; font-weight:700;">3개월 <span data-k="plan1x3"></span>만원</p>
+        <h3>윈도우 노트북 + AI 구독</h3>
+        <p class="sub">비용을 아끼는 방법이에요. 아이폰 앱만 빼면 공부와 작품 만들기는 할 수 있어요.</p>
+        <p style="margin-top:20px; font-weight:700;">첫 1년 약 <span data-k="winTotalMin"></span>~<span data-k="winTotalMax"></span>만원</p>
       </div>
     </div>
     <p class="bottom-line rise">끝까지 들어주셔서 감사합니다. 믿어주신 만큼 꼭 보여드릴게요.</p>
@@ -469,6 +469,7 @@
   const CONFIG = {
     date: "2026년 12월",
     macPrice: 313,        // 맥북 프로 14 (M6) 교육 할인가 3,129,000원 (2026-11 애플 교육 스토어)
+    winMin: 100, winMax: 150, // 일반 윈도우 노트북 가격대 (만원)
     plan1: 3,             // AI 구독 1단계 (Pro, $20)
     plan2: 15,            // AI 구독 2단계 (Max, $100)
     plan3: 30,            // AI 구독 3단계 (Ultra, $200)
@@ -481,6 +482,8 @@
   CONFIG.subYear = CONFIG.plan1 * 12;
   CONFIG.total = CONFIG.macPrice + CONFIG.subYear;
   CONFIG.plan1x3 = CONFIG.plan1 * 3;
+  CONFIG.winTotalMin = CONFIG.winMin + CONFIG.subYear;
+  CONFIG.winTotalMax = CONFIG.winMax + CONFIG.subYear;
   CONFIG.macMonthly = (CONFIG.macPrice / CONFIG.monthsToGraduate).toFixed(1);
 
   document.querySelectorAll("[data-k]").forEach(el => { el.textContent = CONFIG[el.dataset.k]; });
