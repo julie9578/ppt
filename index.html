@@ -159,6 +159,13 @@
   .feat li { font-size: 30px; padding-left: 44px; position: relative; margin-bottom: 8px; }
   .feat li::before { content: "✓"; position: absolute; left: 0; color: var(--green); font-weight: 800; }
 
+  .stat { display: flex; align-items: center; gap: 28px; background: var(--card); border: 2px solid var(--line); border-radius: 24px; padding: 22px 32px; }
+  .stat.accent { background: var(--accent-soft); border-color: transparent; }
+  .stat b { font-size: 76px; font-weight: 800; line-height: 1; letter-spacing: -.03em; min-width: 200px; }
+  .stat b small { font-size: 36px; }
+  .stat span { font-size: 26px; line-height: 1.45; color: var(--sub); }
+  img.tm { max-height: 470px; max-width: 100%; border-radius: 14px; box-shadow: 0 24px 60px rgba(43,39,36,.22); border: 1px solid var(--line); }
+
   /* 하단 진행 표시 */
   #progress { position: fixed; left: 0; bottom: 0; height: 6px; background: var(--accent); transition: width .4s ease; z-index: 10; }
   #pageno { position: fixed; right: 28px; bottom: 18px; font-size: 16px; color: var(--sub); z-index: 10; font-variant-numeric: tabular-nums; }
@@ -294,22 +301,20 @@
 
   <!-- ============ 7. 지금 노트북의 한계 ============ -->
   <section class="slide">
-    <!-- 대본: 숫자 3개만 짚는다. "저장공간이 이미 꽉 차서 새 프로그램을 설치할 수도 없어요." -->
+    <!-- 대본: 오른쪽 캡처를 가리키며 "AI 개발 도구(Orca) 하나 켰을 뿐인데 메모리가 90% 찼어요.
+         저장공간도 꽉 차서 새 프로그램을 설치할 수 없어요." -->
     <div class="kicker">06 · 지금 쓰는 노트북</div>
-    <h2>지금 노트북으로는<br>더 나아가기 어려워요</h2>
-    <div class="row grow" style="justify-content:flex-start; align-items:stretch;">
-      <div class="card rise">
-        <p class="big">2019<span style="font-size:48px;">년</span></p>
-        <p class="num-label">에 나온 보급형 부품<br>(벌써 6년 전 기술)</p>
+    <h2 style="margin-bottom:40px;">지금 노트북으로는<br>더 나아가기 어려워요</h2>
+    <div class="row grow" style="align-items:center; gap:64px;">
+      <div style="flex:.85; display:flex; flex-direction:column; gap:22px;">
+        <div class="stat rise"><b>2019<small>년</small></b><span>에 나온 보급형 부품<br>(벌써 6년 전 기술)</span></div>
+        <div class="stat accent rise"><b class="hl">90<small>%</small></b><span>메모리 사용률 (전체 8GB)<br>AI 개발 도구만 켜도 꽉 참</span></div>
+        <div class="stat accent rise"><b class="hl">0<small>GB</small></b><span>남은 저장공간<br>(새 프로그램 설치 불가)</span></div>
       </div>
-      <div class="card rise">
-        <p class="big">8<span style="font-size:48px;">GB</span></p>
-        <p class="num-label">메모리<br>(프로그램 몇 개만 켜도 느려짐)</p>
-      </div>
-      <div class="card accent rise">
-        <p class="big hl">0<span style="font-size:48px;">GB</span></p>
-        <p class="num-label">남은 저장공간<br>(새 프로그램 설치 불가)</p>
-      </div>
+      <figure class="rise" style="flex:1.15; display:flex; flex-direction:column; align-items:center;">
+        <img class="tm" src="taskmgr.png" alt="작업 관리자: 메모리 사용률 90%, Orca가 가장 많이 사용">
+        <figcaption class="sub" style="font-size:24px; margin-top:16px;">실제 작업 관리자 화면 · 메모리 <b class="hl">90%</b> 사용 중, 1위가 AI 개발 도구 Orca</figcaption>
+      </figure>
     </div>
   </section>
 
