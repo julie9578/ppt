@@ -107,7 +107,7 @@
 
   /* 비교표 */
   table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 34px; }
-  th, td { padding: 26px 32px; text-align: left; border-bottom: 2px solid var(--line); }
+  th, td { padding: 20px 32px; text-align: left; border-bottom: 2px solid var(--line); }
   th { font-size: 30px; color: var(--sub); font-weight: 700; }
   th.mac, td.mac { background: var(--accent-soft); }
   thead th.mac { border-radius: 20px 20px 0 0; color: var(--accent); }
@@ -321,12 +321,13 @@
     <div class="grow" style="justify-content:flex-start;">
       <table class="rise">
         <thead>
-          <tr><th></th><th class="mac">맥북 에어</th><th>일반 윈도우 노트북</th></tr>
+          <tr><th></th><th class="mac">맥북 프로 14</th><th>일반 윈도우 노트북</th></tr>
         </thead>
         <tbody>
           <tr><td>아이폰 앱 만들기</td><td class="mac ok"><b>가능</b></td><td>불가능 (맥에서만 됨)</td></tr>
           <tr><td>배터리</td><td class="mac">하루 종일 수업 가능</td><td>모델마다 차이 큼</td></tr>
           <tr><td>개발 공부 환경</td><td class="mac">개발자들이 많이 써서 자료가 풍부</td><td>추가 설정이 필요한 경우가 많음</td></tr>
+          <tr><td>졸업까지 쓸 성능</td><td class="mac">냉각팬이 있어 오래 작업해도 느려지지 않음</td><td>보급형은 몇 년 지나면 금방 느려짐</td></tr>
           <tr><td>게임</td><td class="mac ok"><b>거의 안 됨 → 공부에 집중</b></td><td>잘 됨</td></tr>
           <tr><td>가격</td><td class="mac">약 <span data-k="macPrice"></span>만원 (학생 할인)</td><td class="ok"><b>100~150만원대</b></td></tr>
         </tbody>
@@ -344,7 +345,7 @@
         <p class="sub">맥북은 졸업까지 약 3년 쓰면<br>한 달에 약 <b class="hl"><span data-k="macMonthly"></span>만원</b>꼴이에요.</p>
       </div>
       <div class="card rise" style="flex:1.1;">
-        <div class="cost-line"><span>맥북 에어 <span class="sub" style="font-size:30px;">(한 번만, 학생 할인)</span></span><b>약 <span data-k="macPrice"></span>만원</b></div>
+        <div class="cost-line"><span>맥북 프로 14 <span class="sub" style="font-size:30px;">(한 번만, 학생 할인)</span></span><b>약 <span data-k="macPrice"></span>만원</b></div>
         <div class="cost-line"><span>AI 구독 <span class="sub" style="font-size:30px;">(월 <span data-k="plan1"></span>만원 × 12개월)</span></span><b><span data-k="subYear"></span>만원</b></div>
         <div class="cost-total"><span>첫 1년 합계</span><b>약 <span data-k="total"></span>만원</b></div>
       </div>
@@ -437,7 +438,7 @@
   // ===== 숫자는 전부 여기서만 고치면 됩니다 (단위: 만원) =====
   const CONFIG = {
     date: "2026년 12월",
-    macPrice: 200,        // 맥북 에어 학생 할인가 (약 202만원)
+    macPrice: 313,        // 맥북 프로 14 (M6) 교육 할인가 3,129,000원 (2026-11 애플 교육 스토어)
     plan1: 3,             // AI 구독 1단계 (Pro, $20)
     plan2: 15,            // AI 구독 2단계 (Max, $100)
     plan3: 30,            // AI 구독 3단계 (Ultra, $200)
