@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>제 꿈에 대한 투자 제안서</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root {
+    --bg: #FAF7F2;
+    --card: #FFFFFF;
+    --ink: #2B2724;
+    --sub: #7A716A;
+    --line: #E8E1D8;
+    --accent: #D9643A;
+    --accent-soft: #FBE9E1;
+    --green: #3F7D5C;
+    --green-soft: #E3F0E8;
+    --ph: #FFF3B0;
+    --ph-line: #E8C547;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #EFE9E1; }
+  body {
+    font-family: "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    color: var(--ink);
+    word-break: keep-all;
+  }
+
+  /* 16:9 무대: 1920x1080 기준으로 그리고 화면에 맞춰 축소/확대 */
+  #stage {
+    position: absolute; left: 50%; top: 50%;
+    width: 1920px; height: 1080px;
+    transform-origin: center center;
+    background: var(--bg);
+    box-shadow: 0 10px 60px rgba(0,0,0,.08);
+    overflow: hidden;
+  }
+  .slide {
+    position: absolute; inset: 0;
+    padding: 120px 150px 140px;
+    display: flex; flex-direction: column;
+    opacity: 0; visibility: hidden;
+    transition: opacity .5s ease, visibility .5s;
+  }
+  .slide.active { opacity: 1; visibility: visible; }
+  .slide.active .rise { animation: rise .7s ease both; }
+  .slide.active .rise:nth-child(2) { animation-delay: .1s; }
+  .slide.active .rise:nth-child(3) { animation-delay: .2s; }
+  .slide.active .rise:nth-child(4) { animation-delay: .3s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+
+  /* 글자 */
+  .kicker { font-size: 30px; font-weight: 700; color: var(--accent); letter-spacing: .02em; margin-bottom: 24px; }
+  h1 { font-size: 104px; font-weight: 800; line-height: 1.2; letter-spacing: -.02em; }
+  h2 { font-size: 72px; font-weight: 800; line-height: 1.25; letter-spacing: -.02em; margin-bottom: 56px; }
+  h3 { font-size: 40px; font-weight: 700; margin-bottom: 16px; }
+  p, li { font-size: 34px; line-height: 1.6; }
+  .sub { color: var(--sub); }
+  .hl { color: var(--accent); }
+  .ok { color: var(--green); }
+  .big { font-size: 128px; font-weight: 800; line-height: 1; letter-spacing: -.03em; }
+
+  /* 레이아웃 도우미 */
+  .grow { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+  .row.grow { flex-direction: row; justify-content: flex-start; align-items: center; min-height: 0; }
+  .row { display: flex; gap: 40px; }
+  .row > * { flex: 1; }
+  .card {
+    background: var(--card); border: 2px solid var(--line); border-radius: 28px;
+    padding: 48px 52px;
+  }
+  .card.accent { background: var(--accent-soft); border-color: transparent; }
+  .card.green { background: var(--green-soft); border-color: transparent; }
+  .num-label { font-size: 32px; color: var(--sub); margin-top: 20px; }
+  .bottom-line {
+    margin-top: 56px; font-size: 40px; font-weight: 700;
+    padding-left: 28px; border-left: 8px solid var(--accent);
+  }
+
+  /* 아직 채우지 않은 자리표시자 */
+  .ph {
+    background: var(--ph); border: 3px dashed var(--ph-line); border-radius: 12px;
+    padding: 2px 14px; font-weight: 700; color: #7A5B00;
+  }
+
+  /* 표지 */
+  .cover { justify-content: center; background:
+    radial-gradient(circle at 85% 20%, var(--accent-soft) 0, transparent 40%),
+    radial-gradient(circle at 10% 90%, var(--green-soft) 0, transparent 35%), var(--bg); }
+  .cover .meta { margin-top: 64px; font-size: 36px; color: var(--sub); }
+
+  /* 타임라인 */
+  .timeline { display: flex; gap: 32px; position: relative; }
+  .timeline::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 34px; height: 4px; background: var(--line);
+  }
+  .step { flex: 1; position: relative; }
+  .dot {
+    width: 72px; height: 72px; border-radius: 50%; background: var(--accent); color: #fff;
+    display: flex; align-items: center; justify-content: center; font-size: 30px; font-weight: 800;
+    position: relative; margin-bottom: 32px;
+  }
+  .step .card { padding: 40px; }
+  .step p { font-size: 30px; }
+  .step .result { margin-top: 20px; font-size: 28px; color: var(--green); font-weight: 700; }
+
+  /* 비교표 */
+  table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 34px; }
+  th, td { padding: 26px 32px; text-align: left; border-bottom: 2px solid var(--line); }
+  th { font-size: 30px; color: var(--sub); font-weight: 700; }
+  th.mac, td.mac { background: var(--accent-soft); }
+  thead th.mac { border-radius: 20px 20px 0 0; color: var(--accent); }
+  tbody tr:last-child td.mac { border-radius: 0 0 20px 20px; }
+  td:first-child { font-weight: 700; width: 30%; }
+
+  /* 비용 */
+  .cost-line { display: flex; justify-content: space-between; align-items: baseline; padding: 28px 0; border-bottom: 2px solid var(--line); font-size: 40px; }
+  .cost-line b { font-size: 48px; }
+  .cost-total { display: flex; justify-content: space-between; align-items: baseline; padding-top: 36px; }
+  .cost-total > span { font-size: 44px; font-weight: 700; }
+  .cost-total b { font-size: 96px; color: var(--accent); font-weight: 800; }
+
+  /* 단계 */
+  .stairs { display: flex; align-items: flex-end; gap: 32px; height: 360px; }
+  .stair { flex: 1; border-radius: 24px 24px 0 0; padding: 32px; color: #fff; display: flex; flex-direction: column; justify-content: flex-start; }
+  .stair .price { font-size: 52px; font-weight: 800; }
+  .stair .name { font-size: 28px; opacity: .9; }
+  .s1 { height: 40%; background: #E8A07F; }
+  .s2 { height: 68%; background: #DE7E57; }
+  .s3 { height: 100%; background: var(--accent); }
+  ul.check { list-style: none; }
+  ul.check li { padding-left: 52px; position: relative; margin-bottom: 14px; font-size: 32px; }
+  ul.check li::before { content: "✓"; position: absolute; left: 0; font-weight: 800; color: var(--green); }
+  ul.stop li::before { content: "■"; color: var(--accent); font-size: 26px; top: 6px; }
+
+  /* 선택지 */
+  .option { text-align: left; }
+  .option .tag { display: inline-block; font-size: 30px; font-weight: 800; padding: 8px 24px; border-radius: 999px; background: var(--ink); color: #fff; margin-bottom: 28px; }
+
+  /* 링크 버튼 */
+  .btn {
+    display: inline-block; margin-top: 40px; padding: 24px 44px; border-radius: 999px;
+    background: var(--ink); color: #fff; text-decoration: none; font-size: 32px; font-weight: 700;
+  }
+
+  /* 웹사이트 스크린샷 (브라우저 창 모양) */
+  .shot {
+    border-radius: 20px; overflow: hidden; background: #1E1B26;
+    box-shadow: 0 30px 80px rgba(43,39,36,.25);
+  }
+  .shot .bar { height: 44px; display: flex; align-items: center; gap: 10px; padding: 0 20px; background: #2A2633; }
+  .shot .bar i { width: 14px; height: 14px; border-radius: 50%; background: #FF5F57; }
+  .shot .bar i:nth-child(2) { background: #FEBC2E; }
+  .shot .bar i:nth-child(3) { background: #28C840; }
+  .shot .bar span { margin-left: 16px; font-size: 18px; color: #A9A3B5; }
+  .shot img { display: block; width: 100%; height: auto; }
+  .feat { list-style: none; margin-top: 20px; }
+  .feat li { font-size: 30px; padding-left: 44px; position: relative; margin-bottom: 8px; }
+  .feat li::before { content: "✓"; position: absolute; left: 0; color: var(--green); font-weight: 800; }
+
+  /* 하단 진행 표시 */
+  #progress { position: fixed; left: 0; bottom: 0; height: 6px; background: var(--accent); transition: width .4s ease; z-index: 10; }
+  #pageno { position: fixed; right: 28px; bottom: 18px; font-size: 16px; color: var(--sub); z-index: 10; font-variant-numeric: tabular-nums; }
+  #hint { position: fixed; left: 28px; bottom: 18px; font-size: 14px; color: var(--sub); z-index: 10; transition: opacity 1s; }
+</style>
+</head>
+<body>
+
+<div id="stage">
+
+  <!-- ============ 1. 표지 ============ -->
+  <section class="slide cover">
+    <!-- 대본: "오늘 제가 진지하게 드리고 싶은 말씀이 있어서 자료를 직접 만들어 봤어요. 10분만 들어주세요." -->
+    <div class="kicker rise">엄마, 아빠께 드리는</div>
+    <h1 class="rise">제 꿈에 대한<br><span class="hl">투자 제안서</span></h1>
+    <div class="meta rise"><span data-k="date"></span></div>
+  </section>
+
+  <!-- ============ 2. 지금의 저 ============ -->
+  <section class="slide">
+    <!-- 대본: 성적 이야기를 먼저 해서 '공부를 성실히 하고 있다'는 신뢰부터 쌓는다. -->
+    <div class="kicker">01 · 지금의 저</div>
+    <h2>저는 지금 꾸준히<br>잘 해내고 있어요</h2>
+    <div class="row grow" style="justify-content:flex-start; align-items:stretch;">
+      <div class="card rise">
+        <h3>빅데이터AI학부 1학년</h3>
+        <p class="sub">AI와 데이터를 다루는 사람이 되는 공부를 하고 있어요.</p>
+      </div>
+      <div class="card accent rise">
+        <h3>성적도 챙기고 있어요</h3>
+        <p class="sub">지난 학기 <b class="hl">좋은 성적</b>을 받았고,<br>이번 학기도 좋은 성적을 향해 가고 있어요.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. 이미 시작했어요 ============ -->
+  <section class="slide">
+    <!-- 대본: 여기서 버튼을 눌러 실제 사이트를 직접 보여드린다. "이걸 두 달 만에 제가 만들었어요."
+         게임 검색 → 장르 버튼 → 하트(즐겨찾기) → 게시판 순으로 짧게 눌러 보여드리면 좋다. -->
+    <div class="kicker">02 · 이미 시작했어요</div>
+    <div class="row grow" style="align-items:center; gap:80px;">
+      <div style="flex:.9;">
+        <h2 style="margin-bottom:32px;">말보다 먼저,<br>직접 만든 걸<br>보여드릴게요</h2>
+        <p><b>ARCADE</b> <span class="sub">· 게임을 골라주는 웹사이트</span></p>
+        <ul class="feat">
+          <li>인기 게임 검색, 장르별로 찾기</li>
+          <li>마음에 드는 게임 즐겨찾기</li>
+          <li>회원가입·로그인, 게시판</li>
+        </ul>
+        <p class="sub" style="font-size:28px; margin-top:12px;">AI를 2개월 써보며 만들어 지금 인터넷에 올라가 있어요.</p>
+        <a class="btn" data-k-href="siteUrl" target="_blank" onclick="event.stopPropagation()">사이트 직접 열어보기 →</a>
+      </div>
+      <div class="shot rise" style="flex:1.1;">
+        <div class="bar"><i></i><i></i><i></i><span>visionai-arcade.pages.dev</span></div>
+        <img src="screenshot.png" alt="내가 만든 웹사이트 ARCADE 첫 화면">
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4. 제 목표 ============ -->
+  <section class="slide">
+    <!-- 대본: 돈 이야기 전에 '어디로 가는지'를 먼저 보여준다. 3개월 계획은 이 목표의 첫걸음. -->
+    <div class="kicker">03 · 제 목표</div>
+    <h2>졸업할 때, 저는<br><span class="hl">이런 사람</span>이 되어 있을 거예요</h2>
+    <div class="row grow" style="justify-content:flex-start; align-items:stretch;">
+      <div class="card rise">
+        <p class="big hl"><span data-k="goalProjects"></span>개</p>
+        <p class="num-label">직접 만든 앱·웹사이트<br>(취업할 때 보여줄 포트폴리오)</p>
+      </div>
+      <div class="card rise">
+        <p class="big hl"><span data-k="goalContests"></span>회</p>
+        <p class="num-label">공모전·대회 도전<br>(상금과 수상 경력)</p>
+      </div>
+      <div class="card rise">
+        <p class="big hl">인턴</p>
+        <p class="num-label">졸업 전 실제 회사 경험<br>(취업으로 바로 연결)</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 5. 3개월 계획 ============ -->
+  <section class="slide">
+    <!-- 대본: 매달 '눈으로 볼 수 있는 결과물'이 있다는 점을 강조. -->
+    <div class="kicker">04 · 첫 3개월 계획</div>
+    <h2>매달 눈으로 확인하실 수 있는<br>결과물을 만들게요</h2>
+    <div class="grow" style="justify-content:flex-start;">
+      <div class="timeline">
+        <div class="step rise">
+          <div class="dot">1</div>
+          <div class="card">
+            <h3>1개월차 · 기초 다지기</h3>
+            <p class="sub">프로그래밍 기초와 웹사이트 만드는 법 익히기</p>
+            <div class="result">결과물: 제 소개 사이트를 인터넷에 올려 누구나 보게</div>
+          </div>
+        </div>
+        <div class="step rise">
+          <div class="dot">2</div>
+          <div class="card">
+            <h3>2개월차 · 전공 살리기</h3>
+            <p class="sub">공공데이터를 활용한 쓸모 있는 웹 서비스 만들기</p>
+            <div class="result">결과물: 데이터 웹서비스 1개</div>
+          </div>
+        </div>
+        <div class="step rise">
+          <div class="dot">3</div>
+          <div class="card">
+            <h3>3개월차 · 한 단계 더</h3>
+            <p class="sub">두 번째 작품 완성하고 그동안의 기록 정리</p>
+            <div class="result">결과물: 포트폴리오에 작품 2개</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 6. 무료로는 부족해요 ============ -->
+  <section class="slide">
+    <!-- 대본: "무료로도 만들었는데 왜?"라는 질문에 미리 답한다. -->
+    <div class="kicker">05 · 왜 유료가 필요한가요?</div>
+    <h2>무료로 시작은 했지만,<br>계속하기엔 <span class="hl">자꾸 멈춰요</span></h2>
+    <div class="row grow" style="justify-content:flex-start; align-items:stretch;">
+      <div class="card rise">
+        <h3>무료 버전의 한계</h3>
+        <p class="sub">하루에 쓸 수 있는 양이 정해져 있어서, 한창 만들다가 몇 시간씩 기다려야 해요.</p>
+      </div>
+      <div class="card green rise">
+        <h3 class="ok">AI는 숙제를 대신 해주는 게 아니라</h3>
+        <p style="font-size:56px; font-weight:800; margin:20px 0;">24시간 과외 선생님</p>
+        <p class="sub">모르는 걸 물어보고, 제가 쓴 걸 고쳐 받으면서 배워요. 선생님과 만나는 시간이 늘어나는 셈이에요.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 7. 지금 노트북의 한계 ============ -->
+  <section class="slide">
+    <!-- 대본: 숫자 3개만 짚는다. "저장공간이 이미 꽉 차서 새 프로그램을 설치할 수도 없어요." -->
+    <div class="kicker">06 · 지금 쓰는 노트북</div>
+    <h2>지금 노트북으로는<br>더 나아가기 어려워요</h2>
+    <div class="row grow" style="justify-content:flex-start; align-items:stretch;">
+      <div class="card rise">
+        <p class="big">2019<span style="font-size:48px;">년</span></p>
+        <p class="num-label">에 나온 보급형 부품<br>(벌써 6년 전 기술)</p>
+      </div>
+      <div class="card rise">
+        <p class="big">8<span style="font-size:48px;">GB</span></p>
+        <p class="num-label">메모리<br>(프로그램 몇 개만 켜도 느려짐)</p>
+      </div>
+      <div class="card accent rise">
+        <p class="big hl">0<span style="font-size:48px;">GB</span></p>
+        <p class="num-label">남은 저장공간<br>(새 프로그램 설치 불가)</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 8. 왜 맥인가요? ============ -->
+  <section class="slide">
+    <!-- 대본: 가격은 윈도우가 싸다는 걸 솔직하게 인정하고, 그래도 맥인 이유를 말한다. 게임이 잘 안 된다는 점은 오히려 장점. -->
+    <div class="kicker">07 · 왜 꼭 맥인가요?</div>
+    <h2 style="margin-bottom:40px;">더 싼 노트북도 있지만,<br>맥을 고른 이유가 있어요</h2>
+    <div class="grow" style="justify-content:flex-start;">
+      <table class="rise">
+        <thead>
+          <tr><th></th><th class="mac">맥북 에어</th><th>일반 윈도우 노트북</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>아이폰 앱 만들기</td><td class="mac ok"><b>가능</b></td><td>불가능 (맥에서만 됨)</td></tr>
+          <tr><td>배터리</td><td class="mac">하루 종일 수업 가능</td><td>모델마다 차이 큼</td></tr>
+          <tr><td>개발 공부 환경</td><td class="mac">개발자들이 많이 써서 자료가 풍부</td><td>추가 설정이 필요한 경우가 많음</td></tr>
+          <tr><td>게임</td><td class="mac ok"><b>거의 안 됨 → 공부에 집중</b></td><td>잘 됨</td></tr>
+          <tr><td>가격</td><td class="mac">약 <span data-k="macPrice"></span>만원 (학생 할인)</td><td class="ok"><b>100~150만원대</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ 9. 비용 총정리 ============ -->
+  <section class="slide">
+    <!-- 대본: 총액을 숨기지 않고 먼저 말한다. "솔직하게 전부 말씀드릴게요." -->
+    <div class="kicker">08 · 비용, 솔직하게 전부</div>
+    <div class="row grow" style="align-items:center; gap:100px;">
+      <div style="flex:1;">
+        <h2>첫 1년에 드는 돈은<br>이게 전부예요</h2>
+        <p class="sub">맥북은 졸업까지 약 3년 쓰면<br>한 달에 약 <b class="hl"><span data-k="macMonthly"></span>만원</b>꼴이에요.</p>
+      </div>
+      <div class="card rise" style="flex:1.1;">
+        <div class="cost-line"><span>맥북 에어 <span class="sub" style="font-size:30px;">(한 번만, 학생 할인)</span></span><b>약 <span data-k="macPrice"></span>만원</b></div>
+        <div class="cost-line"><span>AI 구독 <span class="sub" style="font-size:30px;">(월 <span data-k="plan1"></span>만원 × 12개월)</span></span><b><span data-k="subYear"></span>만원</b></div>
+        <div class="cost-total"><span>첫 1년 합계</span><b>약 <span data-k="total"></span>만원</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 10. 올리는 조건, 멈추는 조건 ============ -->
+  <section class="slide">
+    <!-- 대본: 멈추는 조건을 제가 먼저 제안한다는 점이 핵심. 판단은 부모님이 하신다. -->
+    <div class="kicker">09 · 단계별로, 조건을 걸고</div>
+    <h2 style="margin-bottom:40px;">처음부터 비싼 걸 쓰지 않을게요</h2>
+    <div class="row grow" style="align-items:stretch; gap:64px;">
+      <div class="stairs rise" style="flex:1; align-self:flex-end;">
+        <div class="stair s1"><span class="price">월 <span data-k="plan1"></span>만</span><span class="name">시작</span></div>
+        <div class="stair s2"><span class="price">월 <span data-k="plan2"></span>만</span><span class="name">한도가 부족할 때</span></div>
+        <div class="stair s3"><span class="price">월 <span data-k="plan3"></span>만</span><span class="name">본격적으로 개발할 때</span></div>
+      </div>
+      <div style="flex:1; display:flex; flex-direction:column; gap:28px;">
+        <div class="card green rise" style="padding:36px 44px;">
+          <h3 class="ok">올리는 조건 (둘 다 충족)</h3>
+          <ul class="check">
+            <li>계획한 결과물을 실제로 완성</li>
+            <li>사용 한도에 자주 걸린 기록을 보여드림</li>
+          </ul>
+        </div>
+        <div class="card accent rise" style="padding:36px 44px;">
+          <h3 class="hl">멈추는 조건 (하나라도 해당)</h3>
+          <ul class="check stop">
+            <li>매달 결과 보고를 2번 빠뜨림</li>
+            <li>3개월 목표를 이루지 못함</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 11. 약속드릴게요 ============ -->
+  <section class="slide">
+    <!-- 대본: 알바 이야기는 '조건'이 아니라 '제가 책임지고 싶다'는 마음으로 말한다. -->
+    <div class="kicker">10 · 약속드릴게요</div>
+    <h2>작심삼일이 되지 않도록,<br>이렇게 하겠습니다</h2>
+    <div class="row grow" style="justify-content:flex-start; align-items:stretch;">
+      <div class="card rise">
+        <p style="font-size:64px;">📅</p>
+        <h3>매달 결과 보고</h3>
+        <p class="sub">매달 말, 그달에 만든 걸 직접 보여드릴게요. 계속할지는 3개월 뒤 부모님이 판단해 주세요.</p>
+      </div>
+      <div class="card rise">
+        <p style="font-size:64px;">📚</p>
+        <h3>성적 유지</h3>
+        <p class="sub">학교 공부가 먼저예요. 성적이 떨어지면 개발 시간을 줄이겠습니다.</p>
+      </div>
+      <div class="card rise">
+        <p style="font-size:64px;">💪</p>
+        <h3>비용도 나눠서</h3>
+        <p class="sub">허락해 주신다면, 주 <span data-k="jobHours"></span>시간 이내 알바로 업그레이드 비용은 제가 낼게요. 성적이 유지될 때만요.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 12. 선택해 주세요 ============ -->
+  <section class="slide">
+    <!-- 대본: 두 가지 중 고르실 수 있게 드린다. 마지막엔 진심으로 감사 인사. -->
+    <div class="kicker">11 · 결정해 주세요</div>
+    <h2>두 가지 방법 중<br>편하신 쪽으로 정해 주세요</h2>
+    <div class="row grow" style="justify-content:flex-start; align-items:stretch;">
+      <div class="card accent option rise">
+        <span class="tag">A안</span>
+        <h3>맥북 + AI 구독 함께</h3>
+        <p class="sub">바로 본격적으로 시작해서 3개월 안에 결과를 보여드릴게요.</p>
+        <p style="margin-top:20px; font-weight:700;">첫 1년 약 <span data-k="total"></span>만원</p>
+      </div>
+      <div class="card option rise">
+        <span class="tag">B안</span>
+        <h3>AI 구독 먼저, 맥북은 나중에</h3>
+        <p class="sub">월 <span data-k="plan1"></span>만원으로 먼저 3개월 해보고, 결과를 보신 뒤 맥북을 결정해 주세요.</p>
+        <p style="margin-top:20px; font-weight:700;">3개월 <span data-k="plan1x3"></span>만원</p>
+      </div>
+    </div>
+    <p class="bottom-line rise">끝까지 들어주셔서 감사합니다. 믿어주신 만큼 꼭 보여드릴게요.</p>
+  </section>
+
+</div>
+
+<div id="progress"></div>
+<div id="pageno"></div>
+<div id="hint">← → 키로 넘기기 · F 전체화면</div>
+
+<script>
+  // ===== 숫자는 전부 여기서만 고치면 됩니다 (단위: 만원) =====
+  const CONFIG = {
+    date: "2026년 12월",
+    macPrice: 200,        // 맥북 에어 학생 할인가 (약 202만원)
+    plan1: 3,             // AI 구독 1단계 (Pro, $20)
+    plan2: 15,            // AI 구독 2단계 (Max, $100)
+    plan3: 30,            // AI 구독 3단계 (Ultra, $200)
+    monthsToGraduate: 36, // 졸업까지 남은 개월 수
+    goalProjects: 5,      // 졸업까지 만들 작품 수
+    goalContests: 3,      // 졸업까지 공모전 도전 횟수
+    jobHours: 10,         // 알바 주당 최대 시간
+    siteUrl: "https://visionai-arcade.pages.dev/" // 내가 만든 웹사이트 (GitHub: julie9578/VisionAI)
+  };
+  CONFIG.subYear = CONFIG.plan1 * 12;
+  CONFIG.total = CONFIG.macPrice + CONFIG.subYear;
+  CONFIG.plan1x3 = CONFIG.plan1 * 3;
+  CONFIG.macMonthly = (CONFIG.macPrice / CONFIG.monthsToGraduate).toFixed(1);
+
+  document.querySelectorAll("[data-k]").forEach(el => { el.textContent = CONFIG[el.dataset.k]; });
+  document.querySelectorAll("[data-k-href]").forEach(el => {
+    const url = CONFIG[el.dataset.kHref];
+    if (url) el.href = url; else { el.removeAttribute("href"); el.textContent = "[사이트 주소를 CONFIG에 입력]"; el.classList.add("ph"); }
+  });
+
+  // ===== 슬라이드 엔진 =====
+  const stage = document.getElementById("stage");
+  const slides = [...document.querySelectorAll(".slide")];
+  const progress = document.getElementById("progress");
+  const pageno = document.getElementById("pageno");
+  let cur = Math.min(Math.max(parseInt(location.hash.slice(1)) - 1 || 0, 0), slides.length - 1);
+
+  function fit() {
+    const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+    stage.style.transform = `translate(-50%, -50%) scale(${s})`;
+  }
+  function show(i) {
+    cur = Math.min(Math.max(i, 0), slides.length - 1);
+    slides.forEach((el, j) => el.classList.toggle("active", j === cur));
+    progress.style.width = ((cur + 1) / slides.length * 100) + "%";
+    pageno.textContent = `${cur + 1} / ${slides.length}`;
+    history.replaceState(null, "", "#" + (cur + 1));
+  }
+
+  addEventListener("resize", fit);
+  addEventListener("keydown", e => {
+    if (["ArrowRight", "ArrowDown", " ", "PageDown", "Enter"].includes(e.key)) { e.preventDefault(); show(cur + 1); }
+    else if (["ArrowLeft", "ArrowUp", "PageUp", "Backspace"].includes(e.key)) { e.preventDefault(); show(cur - 1); }
+    else if (e.key === "Home") show(0);
+    else if (e.key === "End") show(slides.length - 1);
+    else if (e.key === "f" || e.key === "F") {
+      document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+    }
+  });
+  addEventListener("click", e => {
+    if (e.target.closest("a")) return;
+    e.clientX < innerWidth / 3 ? show(cur - 1) : show(cur + 1);
+  });
+  let tx = null;
+  addEventListener("touchstart", e => { tx = e.touches[0].clientX; }, { passive: true });
+  addEventListener("touchend", e => {
+    if (tx === null) return;
+    const dx = e.changedTouches[0].clientX - tx;
+    if (Math.abs(dx) > 50) show(dx < 0 ? cur + 1 : cur - 1);
+    tx = null;
+  });
+  setTimeout(() => document.getElementById("hint").style.opacity = 0, 4000);
+
+  fit();
+  show(cur);
+</script>
+</body>
+</html>
