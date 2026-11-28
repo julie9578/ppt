@@ -25,7 +25,8 @@
 macPrice: 381,   // 맥북 프로 14 (M6, 32GB/1TB) 교육 할인가 (만원)
 winPrice: 421,   // 같은 급 윈도우 노트북 (LG 그램 Pro 16) 가격, 8장 비교표·12장 B안
 minWage: 10320,  // 최저시급 (원), 12장 C안 알바 월수입 계산
-planStart: 30,   // AI 구독 월 금액 (만원/월)
+planBegin: 15,   // 10장 계단의 시작 단계 (만원/월)
+planStart: 30,   // 6·9·12장에 쓰는 AI 구독 월 금액 (만원/월)
 planTop: 30,     // AI 구독 최고 단계 (조건 충족 시)
 goalProjects: 5, // 졸업까지 작품 수
 goalContests: 3, // 공모전 도전 횟수

@@ -393,7 +393,8 @@
     <h2 style="margin-bottom:40px;">처음부터 가장 비싼 걸 쓰지 않을게요</h2>
     <div class="row grow" style="align-items:stretch; gap:64px;">
       <div class="stairs rise" style="flex:1; align-self:flex-end;">
-        <div class="stair s2"><span class="price">월 <span data-k="planStart"></span>만</span><span class="name">시작</span></div>
+        <div class="stair s2"><span class="price">월 <span data-k="planBegin"></span>만</span><span class="name">시작</span></div>
+        <div class="stair s3"><span class="price">월 <span data-k="planTop"></span>만</span><span class="name">한도가 부족할 때<br>(조건 충족 시)</span></div>
       </div>
       <div style="flex:1; display:flex; flex-direction:column; gap:28px;">
         <div class="card green rise" style="padding:36px 44px;">
@@ -483,7 +484,8 @@
     macPrice: 381,        // 맥북 프로 14 (M6, 32GB/1TB, MHWY4KH/A) 교육 할인가 3,809,000원 (2026-11-28 애플 교육 스토어)
     winPrice: 421,        // LG 그램 Pro AI 2026 16Z90U-KU7WK (Ultra X7 358H/32GB/1TB) LG전자 공식몰 판매가 4,210,000원 (2026-11-28)
     minWage: 10320,       // 2026년 최저시급 (원)
-    planStart: 30,        // AI 구독 월 금액 (Max 20x, $200)
+    planBegin: 15,        // 10번 슬라이드 계단의 시작 단계 (Max, $100)
+    planStart: 30,        // 6·9·12번 슬라이드에 쓰는 AI 구독 월 금액 (Ultra, $200)
     planTop: 30,          // AI 구독 최고 단계 (Ultra, $200)
     monthsToGraduate: 36, // 졸업까지 남은 개월 수
     goalProjects: 5,      // 졸업까지 만들 작품 수
