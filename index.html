@@ -298,7 +298,7 @@
     <!-- 대본: "무료로도 만들었는데 왜?"라는 질문에 근거 세 가지로 답한다.
          ① 공식 요금표: 개발에 쓰는 도구(Claude Code)는 무료 플랜에 아예 없다.
          ② 제 작업량: 사이트 하나를 3주 동안 133번 고쳤다. 이 133번은 전부 Claude Code로 한 작업이라, 무료 플랜이었으면 명령어 하나도 실행 못 했다.
-         ③ 비용: 월 3만원은 하루 1,000원, 24시간 과외 선생님 값. -->
+         ③ 비용: 월 15만원은 하루 5,000원, 24시간 과외 선생님 값. -->
     <div class="kicker">05 · 왜 유료가 필요한가요?</div>
     <h2 style="margin-bottom:44px;">무료로는 <span class="hl">개발 도구부터</span><br>막혀 있어요</h2>
     <div class="row grow" style="align-items:stretch;">
@@ -319,8 +319,8 @@
       </div>
       <div class="card green rise" style="padding:40px 44px;">
         <p class="ev-tag ok">근거 ③ 비용으로 따지면</p>
-        <p class="big" style="font-size:112px;">1,000<span style="font-size:48px;">원</span></p>
-        <p style="font-size:30px; font-weight:700; margin-top:16px;">하루 비용 (월 3만원)</p>
+        <p class="big" style="font-size:112px;"><span data-k="perDay"></span><span style="font-size:48px;">원</span></p>
+        <p style="font-size:30px; font-weight:700; margin-top:16px;">하루 비용 (월 <span data-k="planStart"></span>만원)</p>
         <p class="sub" style="font-size:26px; margin-top:8px;">AI는 숙제를 대신 해주는 게 아니라 <b class="ok">24시간 과외 선생님</b>이에요. 모르는 걸 묻고, 고쳐 받으며 배워요.</p>
       </div>
     </div>
@@ -380,7 +380,7 @@
       </div>
       <div class="card rise" style="flex:1.1;">
         <div class="cost-line"><span>맥북 프로 14 <span class="sub" style="font-size:30px;">(한 번만, 학생 할인)</span></span><b>약 <span data-k="macPrice"></span>만원</b></div>
-        <div class="cost-line"><span>AI 구독 <span class="sub" style="font-size:30px;">(월 <span data-k="plan1"></span>만원 × 12개월)</span></span><b><span data-k="subYear"></span>만원</b></div>
+        <div class="cost-line"><span>AI 구독 <span class="sub" style="font-size:30px;">(월 <span data-k="planStart"></span>만원 × 12개월)</span></span><b><span data-k="subYear"></span>만원</b></div>
         <div class="cost-total"><span>첫 1년 합계</span><b>약 <span data-k="total"></span>만원</b></div>
       </div>
     </div>
@@ -390,12 +390,11 @@
   <section class="slide">
     <!-- 대본: 멈추는 조건을 제가 먼저 제안한다는 점이 핵심. 판단은 부모님이 하신다. -->
     <div class="kicker">09 · 단계별로, 조건을 걸고</div>
-    <h2 style="margin-bottom:40px;">처음부터 비싼 걸 쓰지 않을게요</h2>
+    <h2 style="margin-bottom:40px;">처음부터 가장 비싼 걸 쓰지 않을게요</h2>
     <div class="row grow" style="align-items:stretch; gap:64px;">
       <div class="stairs rise" style="flex:1; align-self:flex-end;">
-        <div class="stair s1"><span class="price">월 <span data-k="plan1"></span>만</span><span class="name">시작</span></div>
-        <div class="stair s2"><span class="price">월 <span data-k="plan2"></span>만</span><span class="name">한도가 부족할 때</span></div>
-        <div class="stair s3"><span class="price">월 <span data-k="plan3"></span>만</span><span class="name">본격적으로 개발할 때</span></div>
+        <div class="stair s2"><span class="price">월 <span data-k="planStart"></span>만</span><span class="name">시작</span></div>
+        <div class="stair s3"><span class="price">월 <span data-k="planTop"></span>만</span><span class="name">한도가 부족할 때<br>(조건 충족 시)</span></div>
       </div>
       <div style="flex:1; display:flex; flex-direction:column; gap:28px;">
         <div class="card green rise" style="padding:36px 44px;">
@@ -454,19 +453,19 @@
         <span class="tag">A안</span>
         <h3>맥북 + AI 구독 함께</h3>
         <p class="sub">바로 본격적으로 시작해서 3개월 안에 결과를 보여드릴게요.</p>
-        <p class="price">첫 1년 약 <span data-k="total"></span>만원</p>
+        <p class="price">맥북 약 <span data-k="macPrice"></span>만원 <small>(1회)</small><br>구독 월 <span data-k="planStart"></span>만원</p>
       </div>
       <div class="card option rise">
         <span class="tag">B안</span>
         <h3>윈도우 노트북 + AI 구독</h3>
         <p class="sub">같은 급 윈도우(LG 그램 Pro)예요. 메모리는 더 크지만, 아이폰 앱은 못 만들어요.</p>
-        <p class="price">첫 1년 약 <span data-k="winTotal"></span>만원</p>
+        <p class="price">노트북 약 <span data-k="winPrice"></span>만원 <small>(1회)</small><br>구독 월 <span data-k="planStart"></span>만원</p>
       </div>
       <div class="card green option rise">
         <span class="tag">C안</span>
         <h3>맥북 지원 + 구독은 제가</h3>
         <p class="sub">허락해 주시면 주말 알바(주 <span data-k="jobHours"></span>시간 이내, 월 약 <span data-k="jobMonthly"></span>만원)로 AI 구독료는 제가 낼게요.</p>
-        <p class="price">부모님 부담 약 <span data-k="macPrice"></span>만원 (1회)</p>
+        <p class="price">맥북 약 <span data-k="macPrice"></span>만원 <small>(1회)</small><br>구독 월 <span data-k="planStart"></span>만원 <small>→ 제가 부담</small></p>
       </div>
     </div>
     <p class="bottom-line rise">끝까지 들어주셔서 감사합니다. 믿어주신 만큼 꼭 보여드릴게요.</p>
@@ -485,19 +484,17 @@
     macPrice: 313,        // 맥북 프로 14 (M6) 교육 할인가 3,129,000원 (2026-11 애플 교육 스토어)
     winPrice: 421,        // LG 그램 Pro AI 2026 16Z90U-KU7WK (Ultra X7 358H/32GB/1TB) LG전자 공식몰 판매가 4,210,000원 (2026-11-28)
     minWage: 10320,       // 2026년 최저시급 (원)
-    plan1: 3,             // AI 구독 1단계 (Pro, $20)
-    plan2: 15,            // AI 구독 2단계 (Max, $100)
-    plan3: 30,            // AI 구독 3단계 (Ultra, $200)
+    planStart: 15,        // AI 구독 시작 단계 (Max, $100)
+    planTop: 30,          // AI 구독 최고 단계 (Ultra, $200)
     monthsToGraduate: 36, // 졸업까지 남은 개월 수
     goalProjects: 5,      // 졸업까지 만들 작품 수
     goalContests: 3,      // 졸업까지 공모전 도전 횟수
     jobHours: 10,         // 알바 주당 최대 시간
     siteUrl: "https://visionai-arcade.pages.dev/" // 내가 만든 웹사이트 (GitHub: julie9578/VisionAI)
   };
-  CONFIG.subYear = CONFIG.plan1 * 12;
+  CONFIG.subYear = CONFIG.planStart * 12;
+  CONFIG.perDay = Math.round(CONFIG.planStart * 10000 / 30).toLocaleString("ko-KR");
   CONFIG.total = CONFIG.macPrice + CONFIG.subYear;
-  CONFIG.plan1x3 = CONFIG.plan1 * 3;
-  CONFIG.winTotal = CONFIG.winPrice + CONFIG.subYear;
   CONFIG.jobMonthly = Math.floor(CONFIG.jobHours * CONFIG.minWage * 52 / 12 / 10000); // 주 N시간 × 최저시급 × 월 평균 4.33주
   CONFIG.macMonthly = (CONFIG.macPrice / CONFIG.monthsToGraduate).toFixed(1);
 
